@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-traffic-control-gateway"
+version = "1.0.0"
+description = "Production LLM traffic engineering, failover routing, semantic caching, and OpenAI-compatible LangChain gateway integration."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "portkey-ai>=1.10.0",
+    "langchain-groq>=0.2.0",
+    "langchain-openai>=0.2.0",
+    "langchain-core>=0.3.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+traffic-gateway = "traffic_gateway.suites.cli_runner:execute_cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
